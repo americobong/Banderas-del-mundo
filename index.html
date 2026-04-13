@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banderas del Mundo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- PANTALLA DE INICIO -->
+        <div id="pantalla-inicio" class="pantalla activa">
+            <div class="portada">
+                <h1>🌍 BANDERAS DEL MUNDO 🌍</h1>
+                <div class="mundo-animado">🌎</div>
+                <button onclick="mostrarMenu()" class="btn-principal">¡COMENZAR! 🚀</button>
+            </div>
+        </div>
+
+        <!-- MENÚ DE CONTINENTES -->
+        <div id="pantalla-menu" class="pantalla">
+            <h2>¿Qué continente quieres explorar?</h2>
+            <div class="menu-botones">
+                <button onclick="mostrarBanderas('america')" class="btn-continente america">🌎 América</button>
+                <button onclick="mostrarBanderas('europa')" class="btn-continente europa">🌍 Europa</button>
+                <button onclick="mostrarBanderas('asia')" class="btn-continente asia">🌏 Asia</button>
+                <button onclick="mostrarBanderas('africa')" class="btn-continente africa">🌍 África</button>
+                <button onclick="mostrarBanderas('oceania')" class="btn-continente oceania">🌊 Oceanía</button>
+                <button onclick="mostrarReto()" class="btn-reto">🏆 MODO RETO</button>
+            </div>
+            <button onclick="volverInicio()" class="btn-volver">← Volver</button>
+        </div>
+
+        <!-- PANTALLA DE BANDERAS -->
+        <div id="pantalla-banderas" class="pantalla">
+            <h2 id="titulo-continente">Banderas</h2>
+            <div id="lista-banderas" class="grid-banderas"></div>
+            <button onclick="volverMenu()" class="btn-volver">← Volver al Menú</button>
+        </div>
+
+        <!-- PANTALLA DEL RETO - COMPLETAMENTE POR AUDIO -->
+        <div id="pantalla-reto" class="pantalla">
+            <h2>🏆 MODO RETO 🏆</h2>
+            <div class="score">⭐ Puntos: <span id="puntos">0</span></div>
+            
+            <div id="reto-contenedor">
+                <!-- Botón grande para escuchar la pregunta -->
+                <button onclick="reproducirPregunta()" class="btn-escuchar" id="btn-escuchar">
+                    🔊 ESCUCHAR PREGUNTA
+                </button>
+                
+                <div class="instruccion-audio">Toca el botón de arriba 👆</div>
+                
+                <!-- La bandera aparece después de escuchar -->
+                <div id="bandera-revelada" style="display: none;">
+                    <img id="bandera-reto" src="" alt="¿Qué bandera es?">
+                </div>
+                
+                <!-- Botones de respuesta por audio -->
+                <div class="opciones-audio" id="opciones-reto"></div>
+                
+                <div id="resultado-reto"></div>
+            </div>
+            
+            <button onclick="nuevaBanderaReto()" class="btn-siguiente" id="btn-siguiente" style="display:none;">
+                Siguiente ➡️
+            </button>
+            
+            <button onclick="volverMenu()" class="btn-volver">← Volver al Menú</button>
+        </div>
+    </div>
+
+    <!-- Modal para mostrar nombre -->
+    <div id="modal" class="modal" onclick="cerrarModal()">
+        <div class="modal-contenido" onclick="event.stopPropagation()">
+            <span class="cerrar" onclick="cerrarModal()">×</span>
+            <img id="modal-bandera" src="" alt="">
+            <h3 id="modal-nombre"></h3>
+            <button onclick="reproducirNombre()" class="btn-sonido">🔊 Escuchar de nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
